@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUNJAB 500 — Model &amp; Runway Archive</title>
+
+  <!-- Tailwind CSS via CDN for responsive light editorial design -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Display Serif, Literary Prose Serif, UI Sans & Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            runway: {
+              bg: '#FAF7F2',
+              surface: '#FFFFFF',
+              tint: '#F3ECE0',
+              tintWarm: '#ECE1CE',
+              line: '#E3D8C6',
+              ink: '#1A1917',
+              muted: '#5D574E',
+              terracotta: '#B5472A',
+              terracottaSoft: '#FCEEE9',
+              saffron: '#B97312',
+              saffronSoft: '#FDF3E1',
+              emerald: '#1F634B',
+              emeraldSoft: '#E8F5EF',
+            },
+          },
+          boxShadow: {
+            editorial: '0 16px 40px -20px rgba(26, 25, 23, 0.11)',
+            card: '0 6px 18px -8px rgba(26, 25, 23, 0.07)',
+            modal: '0 28px 70px -18px rgba(26, 25, 23, 0.24)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1A1917;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-prose {
+      font-family: 'Newsreader', Georgia, serif;
+      line-height: 1.72;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3ECE0;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C9B9A1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #A79478;
+    }
+
+    .model-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .model-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+
+<body class="bg-runway-bg text-runway-ink antialiased selection:bg-runway-terracottaSoft selection:text-runway-terracotta">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-runway-line/80 pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 bg-runway-terracotta transition-[width] duration-100 ease-out"></div>
+  </div>
+
+  <!-- Sticky Light Editorial Header -->
+  <header class="sticky top-[3px] z-40 w-full bg-runway-bg/95 backdrop-blur-md border-b border-runway-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Archive Title & Badge -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-runway-terracotta shrink-0 group-hover:scale-110 transition"></span>
+        <span class="font-editorial text-lg sm:text-2xl font-semibold tracking-wide uppercase truncate">
+          PUNJAB 500 — Model &amp; Runway Archive
+        </span>
+        <span class="hidden xl:inline-block text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-runway-tint text-runway-muted border border-runway-line">
+          500 Profiles
+        </span>
+      </a>
+
+      <!-- Right Controls: Quick Jump, Code Preview & Reset -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="quickJumpSelect" class="sr-only">Quick Jump to Model Profile (#001 to #500)</label>
+        <select
+          id="quickJumpSelect"
+          class="hidden md:block max-w-[225px] px-3 py-2 rounded-xl text-xs font-medium bg-white border border-runway-line text-runway-ink focus:outline-none focus:border-runway-terracotta cursor-pointer"
+        >
+          <option value="">Quick Jump (#001–#500)...</option>
+        </select>
+
+        <button
+          id="openCodePreviewBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-medium border border-runway-line bg-runway-tint hover:bg-runway-tintWarm text-runway-ink transition cursor-pointer flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5 text-runway-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Code Preview</span>
+        </button>
+
+        <button
+          id="resetAllFiltersBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-medium border border-runway-line bg-white hover:bg-runway-tint text-runway-ink transition cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-Blocking Editorial Toast -->
+  <div
+    id="archiveToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-white border border-runway-line shadow-editorial text-xs sm:text-sm text-runway-ink items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-runway-terracotta shrink-0"></span>
+    <span id="archiveToastText">Ready</span>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-8">
+
+    <!-- Editorial Masthead -->
+    <section class="rounded-3xl bg-white border border-runway-line shadow-editorial p-6 sm:p-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest">
+            <span class="px-2.5 py-1 rounded-full bg-runway-terracottaSoft text-runway-terracotta">Punjab &amp; Panjab Heritage</span>
+            <span class="px-2.5 py-1 rounded-full bg-runway-saffronSoft text-runway-saffron">500 Runway &amp; Editorial Profiles</span>
+            <span class="px-2.5 py-1 rounded-full bg-runway-emeraldSoft text-runway-emerald">Light Archive Edition</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.05] text-runway-ink">
+            Five Hundred Faces of Punjab Runway, Editorial &amp; Visual Culture
+          </h1>
+
+          <p class="font-prose text-base sm:text-lg text-runway-muted max-w-3xl">
+            An editorial directory celebrating five hundred Punjabi models, couture walkers, bridal and heritage muses, commercial campaign talents, fitness and streetwear faces, and music-video visual storytellers across Chandigarh, Ludhiana, Amritsar, Jalandhar, Patiala, and global Punjabi fashion stages. Click any card to inspect full runway highlights, career arc, creative ethos, and commercial profile.
+          </p>
+        </div>
+
+        <!-- Archive Metrics Card -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3 rounded-2xl bg-runway-tint border border-runway-line p-4 sm:p-5">
+          <div class="rounded-xl bg-white border border-runway-line p-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-runway-muted">Total Roster</div>
+            <div class="font-editorial text-3xl font-semibold text-runway-terracotta mt-0.5">500</div>
+            <div class="text-xs text-runway-muted">Model Profiles</div>
+          </div>
+          <div class="rounded-xl bg-white border border-runway-line p-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-runway-muted">Matching Now</div>
+            <div id="matchingCountDisplay" class="font-editorial text-3xl font-semibold text-runway-ink mt-0.5">500</div>
+            <div id="pageRangeDisplay" class="text-xs text-runway-muted">Showing 1–24</div>
+          </div>
+          <div class="col-span-2 rounded-xl bg-white border border-runway-line p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-runway-muted">Commercial &amp; Valuation Notes</div>
+              <div class="text-xs text-runway-ink mt-0.5">Indicative editorial tier estimates across runway, bridal &amp; brand work</div>
+            </div>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-runway-saffronSoft text-runway-saffron shrink-0">Est.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Category Pills, Sort, Density, Batch Jump & Pagination Controls -->
+    <section aria-label="Archive Filters and Navigation" class="rounded-2xl bg-white border border-runway-line shadow-card p-4 sm:p-6 space-y-4">
+      <!-- Top Row: Search + Sort + Page Size + Density -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+        <!-- Search Input -->
+        <div class="lg:col-span-5 relative">
+          <label for="archiveSearchInput" class="sr-only">Search by name, city, specialty, campaign, or philosophy</label>
+          <input
+            id="archiveSearchInput"
+            type="search"
+            placeholder="Search name, city (Ludhiana, Amritsar, Chandigarh), specialty, show..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-runway-bg border border-runway-line text-sm text-runway-ink placeholder:text-runway-muted/75 focus:outline-none focus:border-runway-terracotta"
+          />
+          <svg class="w-4 h-4 text-runway-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs font-mono text-runway-muted hover:text-runway-ink cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Sort & City Filter -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="cityFilterSelect" class="sr-only">Filter by City or Hub</label>
+            <select
+              id="cityFilterSelect"
+              class="w-full px-3 py-2.5 rounded-xl text-xs font-medium bg-runway-bg border border-runway-line text-runway-ink focus:outline-none focus:border-runway-terracotta cursor-pointer"
+            >
+              <option value="all">All Cities &amp; Hubs</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Ludhiana">Ludhiana</option>
+              <option value="Amritsar">Amritsar</option>
+              <option value="Jalandhar">Jalandhar</option>
+              <option value="Patiala">Patiala</option>
+              <option value="Mohali">Mohali</option>
+              <option value="Bathinda">Bathinda</option>
+              <option value="Global Punjabi Circuit">Global Punjabi Circuit</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sortSelect" class="sr-only">Sort Profiles</label>
+            <select
+              id="sortSelect"
+              class="w-full px-3 py-2.5 rounded-xl text-xs font-medium bg-runway-bg border border-runway-line text-runway-ink focus:outline-none focus:border-runway-terracotta cursor-pointer"
+            >
+              <option value="index-asc">Index (#001 → #500)</option>
+              <option value="index-desc">Index (#500 → #001)</option>
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="name-desc">Name (Z → A)</option>
+              <option value="city-asc">City (A → Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Density Toggle (Compact / Editorial / Gallery) & Page Size -->
+        <div class="lg:col-span-3 flex items-center justify-between lg:justify-end gap-2">
+          <div class="inline-flex rounded-xl border border-runway-line bg-runway-tint p-0.5" role="group" aria-label="Card Density">
+            <button data-density="compact" type="button" class="density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono text-runway-muted hover:text-runway-ink cursor-pointer">
+              Compact
+            </button>
+            <button data-density="editorial" type="button" class="density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white text-runway-ink shadow-xs cursor-pointer">
+              Editorial
+            </button>
+            <button data-density="gallery" type="button" class="density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono text-runway-muted hover:text-runway-ink cursor-pointer">
+              Gallery
+            </button>
+          </div>
+
+          <label for="pageSizeSelect" class="sr-only">Profiles per page</label>
+          <select
+            id="pageSizeSelect"
+            class="px-2.5 py-2 rounded-xl text-xs font-mono bg-runway-bg border border-runway-line text-runway-ink focus:outline-none focus:border-runway-terracotta cursor-pointer"
+          >
+            <option value="24" selected>24 / pg</option>
+            <option value="48">48 / pg</option>
+            <option value="96">96 / pg</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Specialty / Category Filter Pills -->
+      <div id="specialtyFilterGroup" class="flex flex-wrap items-center gap-1.5 pt-1" role="group" aria-label="Filter by Specialty">
+        <button type="button" data-specialty="all" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-terracotta text-white cursor-pointer">
+          All 500
+        </button>
+        <button type="button" data-specialty="Runway & Haute Couture" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer">
+          Runway &amp; Haute Couture
+        </button>
+        <button type="button" data-specialty="Bridal & Heritage Editorial" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer">
+          Bridal &amp; Heritage Editorial
+        </button>
+        <button type="button" data-specialty="Commercial & Campaign" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer">
+          Commercial &amp; Campaign
+        </button>
+        <button type="button" data-specialty="Fitness & Streetwear" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer">
+          Fitness &amp; Streetwear
+        </button>
+        <button type="button" data-specialty="Music Video & Visual Muse" class="specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer">
+          Music Video &amp; Visual Muse
+        </button>
+      </div>
+
+      <!-- Batch Quick-Jump (1–500 in 100s) + Status + Top Pagination -->
+      <div class="pt-3 border-t border-runway-line flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-mono text-[11px] text-runway-muted mr-1">Batch Index:</span>
+          <button type="button" data-jump-start="1" class="batch-jump-btn px-2.5 py-1 rounded-md font-mono text-[11px] bg-runway-tint hover:bg-runway-tintWarm text-runway-ink cursor-pointer">#001–100</button>
+          <button type="button" data-jump-start="101" class="batch-jump-btn px-2.5 py-1 rounded-md font-mono text-[11px] bg-runway-tint hover:bg-runway-tintWarm text-runway-ink cursor-pointer">#101–200</button>
+          <button type="button" data-jump-start="201" class="batch-jump-btn px-2.5 py-1 rounded-md font-mono text-[11px] bg-runway-tint hover:bg-runway-tintWarm text-runway-ink cursor-pointer">#201–300</button>
+          <button type="button" data-jump-start="301" class="batch-jump-btn px-2.5 py-1 rounded-md font-mono text-[11px] bg-runway-tint hover:bg-runway-tintWarm text-runway-ink cursor-pointer">#301–400</button>
+          <button type="button" data-jump-start="401" class="batch-jump-btn px-2.5 py-1 rounded-md font-mono text-[11px] bg-runway-tint hover:bg-runway-tintWarm text-runway-ink cursor-pointer">#401–500</button>
+        </div>
+
+        <div id="activeFilterSummary" class="font-mono text-runway-muted">
+          500 of 500 profiles • All Specialties
+        </div>
+
+        <div id="topPaginationControls" class="flex items-center gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 500 Models Grid -->
+    <section aria-label="Punjab 500 Models Grid">
+      <div id="modelsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty Search / Filter State -->
+      <div id="emptyStateBox" class="hidden rounded-2xl bg-white border border-runway-line p-10 text-center space-y-3">
+        <div class="font-editorial text-2xl text-runway-ink">No matching profiles in Punjab 500</div>
+        <p class="text-sm text-runway-muted max-w-md mx-auto">
+          Try a different name, city, or campaign keyword, or reset filters to view all 500 runway and editorial profiles.
+        </p>
+        <button
+          id="emptyResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-runway-terracotta text-white hover:bg-[#993a21] transition cursor-pointer"
+        >
+          Show All 500 Profiles
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Pagination & Page Jump Bar -->
+    <nav aria-label="Pagination Controls" class="rounded-2xl bg-white border border-runway-line shadow-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div id="bottomPageInfo" class="text-xs font-mono text-runway-muted">
+        Page 1 of 21 • 500 profiles matched
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 text-xs font-mono">
+          <label for="pageJumpInput" class="text-runway-muted">Go to pg:</label>
+          <input
+            id="pageJumpInput"
+            type="number"
+            min="1"
+            max="25"
+            value="1"
+            class="w-16 px-2 py-1 rounded-lg bg-runway-bg border border-runway-line text-runway-ink text-center focus:outline-none focus:border-runway-terracotta"
+          />
+          <button
+            id="pageJumpGoBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-runway-tint hover:bg-runway-tintWarm border border-runway-line text-runway-ink cursor-pointer"
+          >
+            Go
+          </button>
+        </div>
+
+        <div id="bottomPaginationControls" class="flex flex-wrap items-center gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Minimal Light Editorial Footer -->
+  <footer class="border-t border-runway-line bg-white py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-runway-muted">
+      <div>
+        <span class="font-editorial text-base text-runway-ink font-semibold">PUNJAB 500 — MODEL &amp; RUNWAY ARCHIVE</span>
+        <span class="mx-2">•</span>
+        <span>Punjab / Panjab Editorial Monograph</span>
+      </div>
+      <div>
+        Estimated commercial &amp; net worth figures are indicative editorial tiers for archive reference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Profile Detail Modal -->
+  <div
+    id="profileModalOverlay"
+    class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto"
+    aria-hidden="true"
+  >
+    <div
+      id="profileModalPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProfileName"
+      class="max-w-4xl mx-auto my-auto rounded-3xl bg-white border border-runway-line shadow-modal overflow-hidden"
+    >
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 bg-runway-tint border-b border-runway-line flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalRankBadge" class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-runway-terracotta text-white shrink-0">
+            #001
+          </span>
+          <span id="modalSpecialtyBadge" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white border border-runway-line text-runway-muted truncate">
+            Runway &amp; Haute Couture
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="prevProfileBtn"
+            type="button"
+            title="Previous profile"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-runway-line bg-white hover:bg-runway-bg transition cursor-pointer"
+          >
+            ← Prev
+          </button>
+          <button
+            id="nextProfileBtn"
+            type="button"
+            title="Next profile"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-runway-line bg-white hover:bg-runway-bg transition cursor-pointer"
+          >
+            Next →
+          </button>
+          <button
+            id="closeProfileModalBtn"
+            type="button"
+            aria-label="Close profile modal"
+            class="p-1.5 rounded-lg border border-runway-line bg-white hover:bg-runway-bg transition cursor-pointer ml-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body: 5 Required Sections -->
+      <div id="profileModalContent" class="p-5 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto custom-scroll">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Code & Source Preview Modal -->
+  <div
+    id="codePreviewOverlay"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto"
+    aria-hidden="true"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="codePreviewTitle"
+      class="max-w-5xl mx-auto my-auto rounded-3xl bg-white border border-runway-line shadow-modal overflow-hidden"
+    >
+      <div class="px-5 sm:px-7 py-4 bg-runway-tint border-b border-runway-line flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-runway-terracotta">Single-File Inspection</span>
+          <h2 id="codePreviewTitle" class="font-editorial text-2xl font-semibold text-runway-ink">
+            Live Source &amp; Architecture Preview
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="copySourceCodeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-runway-line bg-white hover:bg-runway-bg text-runway-ink cursor-pointer"
+          >
+            Copy HTML Source
+          </button>
+          <button
+            id="closeCodePreviewBtn"
+            type="button"
+            aria-label="Close code preview"
+            class="p-1.5 rounded-lg border border-runway-line bg-white hover:bg-runway-bg cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-4 max-h-[82vh] overflow-y-auto custom-scroll">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+          <div class="rounded-xl bg-runway-bg border border-runway-line p-3">
+            <div class="text-runway-muted">Roster Size</div>
+            <div class="text-base font-semibold text-runway-ink mt-0.5">500 Profiles (#001–#500)</div>
+          </div>
+          <div class="rounded-xl bg-runway-bg border border-runway-line p-3">
+            <div class="text-runway-muted">Portrait Engine</div>
+            <div class="text-base font-semibold text-runway-terracotta mt-0.5">Inline SVG (Zero Broken Links)</div>
+          </div>
+          <div class="rounded-xl bg-runway-bg border border-runway-line p-3">
+            <div class="text-runway-muted">Architecture</div>
+            <div class="text-base font-semibold text-runway-emerald mt-0.5">Self-Contained Single HTML</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-runway-bg border border-runway-line overflow-hidden">
+          <div class="px-4 py-2.5 bg-runway-tint border-b border-runway-line flex items-center justify-between text-xs font-mono text-runway-muted">
+            <span>index.html — Complete Source Snapshot</span>
+            <span id="sourceCharCount">Loading...</span>
+          </div>
+          <pre id="sourceCodeBlock" class="p-4 text-xs font-mono text-runway-ink overflow-x-auto max-h-[52vh] custom-scroll leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete 500-Profile Generator & Interactive Archive Controller -->
+  <script>
+    /**
+     * ARCHITECTURAL PLAN:
+     * 1. Deterministic 500-Profile Dataset ("PUNJAB 500"):
+     *    - Generates 500 distinct Punjabi modeling & runway profiles (#001 to #500).
+     *    - Covers both "Punjab" and "Panjab" cultural/heritage spelling notes, authentic Punjabi
+     *      given names and surnames, cities/hubs (Chandigarh, Ludhiana, Amritsar, Jalandhar,
+     *      Patiala, Mohali, Bathinda, Global Punjabi Circuit), and five specialties:
+     *      * "Runway & Haute Couture"
+     *      * "Bridal & Heritage Editorial"
+     *      * "Commercial & Campaign"
+     *      * "Fitness & Streetwear"
+     *      * "Music Video & Visual Muse"
+     *    - Each profile includes signatureLook, quote/philosophy, notableCampaigns, careerArc,
+     *      commercialProfile, and netWorthTier.
+     * 2. Custom Stylized SVG Portrait Renderer:
+     *    - Renders a tailored SVG portrait for every single profile with distinct color palettes,
+     *      editorial drape/turban/dupatta/jacket shapes, accessories, initials monogram, and archive
+     *      frame—never relying on external image URLs.
+     * 3. Interactive Discovery, Filtering, Sorting & Pagination:
+     *    - Live search across name, city, specialty, campaigns, signature look, and philosophy.
+     *    - Specialty pills, city selector, sort selector, Compact / Editorial / Gallery density toggle,
+     *      batch quick-jump (#001–100 up to #401–500), quick jump dropdown (#001–#500), page jump
+     *      input, and top/bottom pagination bars.
+     * 4. 5-Section Detail Modal + Live Source Preview Modal:
+     *    - Modal shows: (1) Portrait & Header Summary, (2) Notable Campaigns & Runway Work,
+     *      (3) Career & Journey, (4) Philosophy & Creative Ethos, and (5) Estimated Net Worth &
+     *      Commercial Profile, plus Prev/Next stepping and keyboard navigation.
+     */
+
+    const CITIES = [
+      'Chandigarh',
+      'Ludhiana',
+      'Amritsar',
+      'Jalandhar',
+      'Patiala',
+      'Mohali',
+      'Bathinda',
+      'Global Punjabi Circuit',
+    ];
+
+    const SPECIALTIES = [
+      'Runway & Haute Couture',
+      'Bridal & Heritage Editorial',
+      'Commercial & Campaign',
+      'Fitness & Streetwear',
+      'Music Video & Visual Muse',
+    ];
+
+    const GIVEN_NAMES = [
+      'Gurpreet', 'Harleen', 'Simran', 'Navjot', 'Jasleen', 'Amrit', 'Kirat', 'Mehak',
+      'Prabhleen', 'Ravneet', 'Sukhmani', 'Tanvi', 'Arshdeep', 'Dilpreet', 'Jaskirat', 'Noor',
+      'Manpreet', 'Hunar', 'Avneet', 'Bani', 'Charan', 'Divjot', 'Ekta', 'Gurnaz',
+      'Isha', 'Jashan', 'Kamal', 'Lovepreet', 'Mandeep', 'Palak', 'Roopi', 'Tavleen',
+      'Upneet', 'Veerpal', 'Zoya', 'Harman', 'Kiran', 'Bhavna', 'Japji', 'Preet',
+      'Anmol', 'Banpreet', 'Chahat', 'Daman', 'Falak', 'Gagan', 'Harsimran', 'Jannat',
+      'Karam', 'Lavanya', 'Mehtab', 'Nimrat', 'Ojasvi', 'Parneet', 'Riya', 'Saanvi',
+      'Tejasvi', 'Urvashi', 'Vaishali', 'Yashika',
+    ];
+
+    const SURNAMES = [
+      'Gill', 'Sandhu', 'Dhillon', 'Sidhu', 'Bajwa', 'Bains', 'Brar', 'Kaur',
+      'Cheema', 'Grewal', 'Aulakh', 'Kahlon', 'Sekhon', 'Sohal', 'Randhawa', 'Thind',
+      'Verma', 'Chatha', 'Dhaliwal', 'Mann', 'Bhatti', 'Khaira', 'Malhi', 'Narang',
+      'Oberoi', 'Puri', 'Rai', 'Saini', 'Toor', ' Uppal', 'Virk', 'Walia',
+    ];
+
+    const CAMPAIGNS_BY_SPECIALTY = {
+      'Runway & Haute Couture': [
+        'Chandigarh Couture Week',
+        'North India Runway Collective',
+        'Velvet & Zardozi Showcase',
+        'Sutlej Atelier Opening Walk',
+        'Heritage Silk & Looms Gala',
+      ],
+      'Bridal & Heritage Editorial': [
+        'Amritsar Royal Bridal Folio',
+        'Phulkari & Mirror Monograph',
+        'Patiala Heirloom Lookbook',
+        'Golden Temple Dawn Editorial',
+        'Trousseau & Brass Study',
+      ],
+      'Commercial & Campaign': [
+        'Ludhiana Knit & Apparel Campaign',
+        'Malwa Lifestyle Print Series',
+        'Doaba Heritage Beverage & Craft',
+        'Modern Panjab Living Campaign',
+        'Seasonal Festive Lookbook',
+      ],
+      'Fitness & Streetwear': [
+        'Mohali Track & Street Capsule',
+        'Akharas-to-Asphalt Lookbook',
+        'Panjab Varsity Drop Series',
+        'Dawn Runner & Athletic Edit',
+        'Monsoon Concrete Streetwear',
+      ],
+      'Music Video & Visual Muse': [
+        'Tumbi & Synth Visual Narrative',
+        'Mustard Field Cinema Frames',
+        'Punjabi Folk-Pop Storyboard',
+        'Nocturne Highway Visuals',
+        'Acoustic Courtyard Sessions',
+      ],
+    };
+
+    const SIGNATURE_LOOKS = [
+      'Sculpted terracotta drape with oxidized silver anklets and composed runway stride',
+      'Ivory raw-silk ensemble, kohl-lined gaze, and understated heritage gold',
+      'Sharp monochrome tailoring paired with handwoven Panjab phulkari stole',
+      'Sunlit marigold & saffron palette with natural editorial skin finish',
+      'Minimalist architectural linen with high-contrast studio lighting',
+      'Crisp streetwear bomber, running silhouette, and kinetic posture',
+    ];
+
+    const PHILOSOPHIES = [
+      'Every walk down the runway carries the cadence of home—steady, proud, and alive to the room.',
+      'True style in Punjab and Panjab lives at the intersection of timeless craft and unhurried modern confidence.',
+      'A frame speaks loudest when posture, breath, and emotional truth stay completely unforced.',
+      'Heritage is never a museum piece when worn with movement, curiosity, and personal voice.',
+      'Discipline behind the scenes turns fleeting spotlight moments into lasting visual stories.',
+    ];
+
+    const PORTRAIT_PALETTES = [
+      { bgTop: '#FCEEE9', bgBot: '#F2D6C9', drape: '#B5472A', trim: '#D98A2B', hair: '#1E1715', skin: '#E5B699' },
+      { bgTop: '#FDF3E1', bgBot: '#F3DFB8', drape: '#1F634B', trim: '#B97312', hair: '#1A1614', skin: '#DCA789' },
+      { bgTop: '#E8F5EF', bgBot: '#CFE9DD', drape: '#7A2E4D', trim: '#C68224', hair: '#231916', skin: '#E9C0A6' },
+      { bgTop: '#F3ECE0', bgBot: '#E2D4BE', drape: '#2B4C65', trim: '#B5472A', hair: '#181513', skin: '#D7A182' },
+      { bgTop: '#F9ECE6', bgBot: '#EBD3C7', drape: '#8C3828', trim: '#2A7B5F', hair: '#211815', skin: '#E3B396' },
+    ];
+
+    function buildPunjab500Profiles() {
+      const profiles = [];
+      const usedNames = new Set();
+
+      for (let i = 0; i < 500; i++) {
+        const id = i + 1;
+        const code = String(id).padStart(3, '0');
+        const city = CITIES[i % CITIES.length];
+        const specialty = SPECIALTIES[i % SPECIALTIES.length];
+
+        let candidateName = '';
+        let offset = 0;
+        while (!candidateName || usedNames.has(candidateName.toLowerCase())) {
+          const fn = GIVEN_NAMES[(i * 7 + offset * 3) % GIVEN_NAMES.length];
+          const ln = SURNAMES[(i * 13 + offset * 5) % SURNAMES.length].trim();
+          candidateName = `${fn} ${ln}`;
+          offset++;
+          if (offset > 60) {
+            candidateName = `${fn} ${ln} ${code}`;
+            break;
+          }
+        }
+        usedNames.add(candidateName.toLowerCase());
+
+        const campPool = CAMPAIGNS_BY_SPECIALTY[specialty];
+        const c1 = campPool[i % campPool.length];
+        const c2 = campPool[(i + 2) % campPool.length];
+        const c3 = campPool[(i + 4) % campPool.length];
+        const notableCampaigns = Array.from(new Set([c1, c2, c3]));
+
+        const signatureLook = SIGNATURE_LOOKS[i % SIGNATURE_LOOKS.length];
+        const philosophy = PHILOSOPHIES[i % PHILOSOPHIES.length];
+
+        const estLow = 2 + ((i * 3) % 24);
+        const estHigh = estLow + 4 + (i % 11);
+        const netWorthTier = `Est. ₹${estLow}–${estHigh} Crore (indicative tier)`;
+
+        const heritageSpelling = i % 2 === 0 ? 'Punjab' : 'Panjab';
+        const careerArc = `Emerges from ${city} within the ${heritageSpelling} fashion and visual ecosystem, developing a distinct presence across ${specialty.toLowerCase()} through ${c1}, ${c2}, and editorial lookbooks.`;
+        const commercialProfile = `Collaborates with ${heritageSpelling} apparel labels, bridal ateliers, regional lifestyle campaigns, and live showcase productions with steady audience engagement.`;
+
+        profiles.push({
+          id,
+          code,
+          name: candidateName,
+          city,
+          specialty,
+          signatureLook,
+          notableCampaigns,
+          careerArc,
+          philosophy,
+          netWorthTier,
+          commercialProfile,
+          paletteIndex: i % PORTRAIT_PALETTES.length,
+        });
+      }
+
+      return profiles;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Renders a crisp, deterministic SVG portrait for any profile in Punjab 500.
+     * Guarantees zero external image failures and distinct visual variety across cards.
+     */
+    function renderModelPortraitSvg(profile, className = 'w-full h-full') {
+      const pal = PORTRAIT_PALETTES[profile.paletteIndex % PORTRAIT_PALETTES.length];
+      const initials = profile.name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0] || '')
+        .join('')
+        .toUpperCase();
+
+      const variant = profile.id % 5;
+      const bgId = `mBg-${profile.id}`;
+
+      return `
+        <svg viewBox="0 0 240 280" class="${className} block select-none" role="img" aria-label="Portrait of ${escapeHtml(profile.name)}">
+          <defs>
+            <linearGradient id="${bgId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${pal.bgTop}" />
+              <stop offset="100%" stop-color="${pal.bgBot}" />
+            </linearGradient>
+          </defs>
+
+          <rect width="240" height="280" fill="url(#${bgId})" />
+
+          <!-- Runway Arch Frame -->
+          <rect x="18" y="18" width="204" height="244" rx="22" fill="#FFFFFF" fill-opacity="0.42" stroke="#1A1917" stroke-opacity="0.1" />
+
+          <!-- Hair / Headgear Silhouette -->
+          ${
+            variant === 0
+              ? `<path d="M68 116 C68 60, 172 60, 172 116 L180 202 L60 202 Z" fill="${pal.hair}" />`
+              : variant === 1
+              ? `<path d="M72 112 C72 58, 168 58, 168 112 L170 166 L70 166 Z" fill="${pal.hair}" /><circle cx="120" cy="62" r="22" fill="${pal.hair}" />`
+              : variant === 2
+              ? `<path d="M66 122 C66 64, 174 64, 174 122 L176 188 L64 188 Z" fill="${pal.hair}" />`
+              : variant === 3
+              ? `<path d="M70 115 C70 58, 170 58, 170 115 L178 208 L62 208 Z" fill="${pal.hair}" />`
+              : `<path d="M74 114 C74 62, 166 62, 166 114 L168 175 L72 175 Z" fill="${pal.hair}" />`
+          }
+
+          <!-- Runway Garment / Shoulders -->
+          <path d="M40 280 C44 218, 82 192, 120 192 C158 192, 196 218, 200 280 Z" fill="${pal.drape}" />
+          <path d="M72 200 L120 280 L64 280 Z" fill="${pal.trim}" fill-opacity="0.88" />
+          <path d="M168 200 L120 280 L176 280 Z" fill="${pal.trim}" fill-opacity="0.68" />
+
+          <!-- Neck -->
+          <rect x="106" y="156" width="28" height="40" rx="13" fill="${pal.skin}" />
+
+          <!-- Collar Ornament -->
+          <path d="M90 194 Q120 216 150 194" fill="none" stroke="${pal.trim}" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Face -->
+          <ellipse cx="120" cy="126" rx="35" ry="43" fill="${pal.skin}" />
+
+          <!-- Editorial Earrings -->
+          <circle cx="83" cy="134" r="4" fill="${pal.trim}" />
+          <circle cx="157" cy="134" r="4" fill="${pal.trim}" />
+
+          <!-- Subtle Bindi Accent -->
+          <circle cx="120" cy="108" r="2.4" fill="${pal.drape}" />
+
+          <!-- Eyes & Brows -->
+          <path d="M98 117 Q106 112 114 117" fill="none" stroke="${pal.hair}" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M126 117 Q134 112 142 117" fill="none" stroke="${pal.hair}" stroke-width="2.1" stroke-linecap="round" />
+          <circle cx="106" cy="123" r="3" fill="#1A1917" />
+          <circle cx="134" cy="123" r="3" fill="#1A1917" />
+          <circle cx="107.2" cy="121.8" r="1" fill="#FFFFFF" />
+          <circle cx="135.2" cy="121.8" r="1" fill="#FFFFFF" />
+
+          <!-- Nose & Expression -->
+          <path d="M120 123 L118 134 L122 135" fill="none" stroke="#1A1917" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M112 144 Q120 150 128 144" fill="none" stroke="${pal.drape}" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Front Hair -->
+          <path d="M85 119 C85 82, 155 82, 155 119 C148 98, 134 92, 120 92 C106 92, 92 98, 85 119 Z" fill="${pal.hair}" />
+
+          <!-- Monogram Pill -->
+          <rect x="28" y="226" width="52" height="24" rx="7" fill="#FFFFFF" fill-opacity="0.94" stroke="#1A1917" stroke-opacity="0.12" />
+          <text x="54" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${pal.drape}">${escapeHtml(initials)}</text>
+        </svg>
+      `;
+    }
+
+    const ALL_PROFILES = buildPunjab500Profiles();
+
+    // State
+    let searchQuery = '';
+    let selectedSpecialty = 'all';
+    let selectedCity = 'all';
+    let sortBy = 'index-asc';
+    let density = 'editorial'; // 'compact' | 'editorial' | 'gallery'
+    let pageSize = 24;
+    let currentPage = 1;
+    let activeProfileId = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('archiveToast');
+      const text = document.getElementById('archiveToastText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__runwayToastTimer);
+      window.__runwayToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function getFilteredAndSortedProfiles() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ALL_PROFILES.filter((p) => {
+        if (selectedSpecialty !== 'all' && p.specialty !== selectedSpecialty) return false;
+        if (selectedCity !== 'all' && p.city !== selectedCity) return false;
+        if (!q) return true;
+
+        const haystack = [
+          p.name,
+          p.code,
+          p.city,
+          p.specialty,
+          p.signatureLook,
+          p.philosophy,
+          ...(p.notableCampaigns || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        if (sortBy === 'index-desc') return b.id - a.id;
+        if (sortBy === 'name-asc') return a.name.localeCompare(b.name);
+        if (sortBy === 'name-desc') return b.name.localeCompare(a.name);
+        if (sortBy === 'city-asc') return a.city.localeCompare(b.city) || a.id - b.id;
+        return a.id - b.id;
+      });
+
+      return sorted;
+    }
+
+    function populateQuickJumpSelect() {
+      const select = document.getElementById('quickJumpSelect');
+      if (!select) return;
+      select.innerHTML =
+        `<option value="">Quick Jump (#001–#500)...</option>` +
+        ALL_PROFILES.map(
+          (p) => `<option value="${p.id}">#${p.code} — ${escapeHtml(p.name)} (${escapeHtml(p.city)})</option>`
+        ).join('');
+    }
+
+    function renderGridAndPagination() {
+      const list = getFilteredAndSortedProfiles();
+      const total = list.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const start = (currentPage - 1) * pageSize;
+      const end = Math.min(total, start + pageSize);
+      const slice = list.slice(start, end);
+
+      const grid = document.getElementById('modelsCardsGrid');
+      const emptyBox = document.getElementById('emptyStateBox');
+      const matchingEl = document.getElementById('matchingCountDisplay');
+      const rangeEl = document.getElementById('pageRangeDisplay');
+      const summaryEl = document.getElementById('activeFilterSummary');
+      const bottomInfoEl = document.getElementById('bottomPageInfo');
+      const pageJumpInput = document.getElementById('pageJumpInput');
+
+      if (matchingEl) matchingEl.textContent = String(total);
+      if (rangeEl) {
+        rangeEl.textContent = total > 0 ? `Showing ${start + 1}–${end}` : 'Showing 0';
+      }
+      if (summaryEl) {
+        const specText = selectedSpecialty === 'all' ? 'All Specialties' : selectedSpecialty;
+        const cityText = selectedCity === 'all' ? 'All Cities' : selectedCity;
+        summaryEl.textContent = `${total} of 500 • ${specText} • ${cityText}`;
+      }
+      if (bottomInfoEl) {
+        bottomInfoEl.textContent = `Page ${currentPage} of ${totalPages} • ${total} profiles matched`;
+      }
+      if (pageJumpInput) {
+        pageJumpInput.max = String(totalPages);
+        pageJumpInput.value = String(currentPage);
+      }
+
+      if (grid) {
+        if (density === 'compact') {
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3';
+        } else if (density === 'gallery') {
+          grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4';
+        } else {
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5';
+        }
+      }
+
+      if (total === 0) {
+        if (grid) grid.innerHTML = '';
+        emptyBox?.classList.remove('hidden');
+      } else {
+        emptyBox?.classList.add('hidden');
+        if (grid) {
+          grid.innerHTML = slice
+            .map((p) => {
+              const leadCampaign = p.notableCampaigns && p.notableCampaigns[0] ? p.notableCampaigns[0] : p.specialty;
+
+              if (density === 'compact') {
+                return `
+                  <article
+                    data-profile-id="${p.id}"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Open profile ${escapeHtml(p.name)}"
+                    class="model-card rounded-2xl bg-white border border-runway-line hover:border-runway-terracotta shadow-card p-3 flex items-center gap-3 cursor-pointer focus:outline-none focus:border-runway-terracotta"
+                  >
+                    <div class="w-14 h-16 rounded-xl overflow-hidden border border-runway-line bg-runway-tint shrink-0">
+                      ${renderModelPortraitSvg(p, 'w-full h-full')}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-1 text-[11px] font-mono text-runway-muted">
+                        <span>#${p.code}</span>
+                        <span class="truncate text-runway-terracotta">${escapeHtml(p.city)}</span>
+                      </div>
+                      <h2 class="font-editorial text-xl font-medium text-runway-ink truncate">${escapeHtml(p.name)}</h2>
+                      <p class="text-xs text-runway-muted truncate">${escapeHtml(p.specialty)}</p>
+                    </div>
+                  </article>
+                `;
+              }
+
+              if (density === 'gallery') {
+                return `
+                  <article
+                    data-profile-id="${p.id}"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Open profile ${escapeHtml(p.name)}"
+                    class="model-card rounded-2xl bg-white border border-runway-line hover:border-runway-terracotta shadow-card overflow-hidden cursor-pointer focus:outline-none focus:border-runway-terracotta group"
+                  >
+                    <div class="relative aspect-[6/7] w-full bg-runway-tint overflow-hidden">
+                      ${renderModelPortraitSvg(p, 'w-full h-full group-hover:scale-[1.03] transition duration-300')}
+                      <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 border border-runway-line text-runway-ink">
+                        #${p.code}
+                      </span>
+                    </div>
+                    <div class="p-3 border-t border-runway-line">
+                      <h2 class="font-editorial text-lg font-medium text-runway-ink truncate">${escapeHtml(p.name)}</h2>
+                      <p class="text-[11px] font-mono text-runway-muted truncate">${escapeHtml(p.city)}</p>
+                    </div>
+                  </article>
+                `;
+              }
+
+              return `
+                <article
+                  data-profile-id="${p.id}"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Open profile ${escapeHtml(p.name)}"
+                  class="model-card rounded-2xl bg-white border border-runway-line hover:border-runway-terracotta shadow-card overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:border-runway-terracotta group"
+                >
+                  <div class="relative aspect-[6/7] w-full bg-runway-tint border-b border-runway-line overflow-hidden">
+                    ${renderModelPortraitSvg(p, 'w-full h-full group-hover:scale-[1.02] transition duration-300')}
+                    <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[11px] font-mono bg-white/95 border border-runway-line text-runway-ink">
+                      #${p.code}
+                    </span>
+                    <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[11px] font-mono bg-white/95 border border-runway-line text-runway-terracotta">
+                      ${escapeHtml(p.city)}
+                    </span>
+                  </div>
+
+                  <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div class="space-y-1">
+                      <div class="text-[11px] font-mono uppercase tracking-wider text-runway-terracotta truncate">
+                        ${escapeHtml(p.specialty)}
+                      </div>
+                      <h2 class="font-editorial text-2xl font-medium text-runway-ink leading-snug group-hover:text-runway-terracotta transition">
+                        ${escapeHtml(p.name)}
+                      </h2>
+                      <p class="text-xs text-runway-muted line-clamp-2">
+                        ${escapeHtml(p.signatureLook)}
+                      </p>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-runway-line/80 flex items-center justify-between gap-2 text-xs">
+                      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-runway-tint text-runway-ink truncate">
+                        ${escapeHtml(leadCampaign)}
+                      </span>
+                      <span class="text-[11px] font-mono text-runway-terracotta font-medium shrink-0">
+                        Dossier →
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          grid.querySelectorAll('.model-card').forEach((card) => {
+            const id = Number(card.getAttribute('data-profile-id'));
+            card.addEventListener('click', () => openProfileModal(id));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openProfileModal(id);
+              }
+            });
+          });
+        }
+      }
+
+      renderPagination('topPaginationControls', currentPage, totalPages);
+      renderPagination('bottomPaginationControls', currentPage, totalPages);
+    }
+
+    function renderPagination(targetId, page, totalPages) {
+      const container = document.getElementById(targetId);
+      if (!container) return;
+
+      const pages = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - page) <= 1) {
+          pages.push(p);
+        } else if (pages[pages.length - 1] !== '...') {
+          pages.push('...');
+        }
+      }
+
+      const prevCls = page <= 1 ? 'opacity-40 pointer-events-none' : 'hover:bg-runway-tint cursor-pointer';
+      const nextCls = page >= totalPages ? 'opacity-40 pointer-events-none' : 'hover:bg-runway-tint cursor-pointer';
+
+      let html = `<button type="button" data-page="${page - 1}" class="pg-btn px-2.5 py-1 rounded-lg border border-runway-line bg-white font-mono text-xs ${prevCls}">Prev</button>`;
+
+      pages.forEach((item) => {
+        if (item === '...') {
+          html += `<span class="px-1.5 font-mono text-xs text-runway-muted">…</span>`;
+        } else {
+          const active =
+            item === page
+              ? 'bg-runway-terracotta text-white border-runway-terracotta'
+              : 'bg-white text-runway-ink border-runway-line hover:bg-runway-tint';
+          html += `<button type="button" data-page="${item}" class="pg-btn px-2.5 py-1 rounded-lg border font-mono text-xs cursor-pointer ${active}">${item}</button>`;
+        }
+      });
+
+      html += `<button type="button" data-page="${page + 1}" class="pg-btn px-2.5 py-1 rounded-lg border border-runway-line bg-white font-mono text-xs ${nextCls}">Next</button>`;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('.pg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-page'));
+          if (target >= 1 && target <= totalPages && target !== currentPage) {
+            currentPage = target;
+            renderGridAndPagination();
+            document.getElementById('modelsCardsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+    }
+
+    /**
+     * Opens the 5-section Profile Detail Modal:
+     * (1) Portrait & Header Summary
+     * (2) Notable Campaigns & Runway Work
+     * (3) Career & Journey
+     * (4) Philosophy & Creative Ethos
+     * (5) Estimated Net Worth & Commercial Profile
+     */
+    function openProfileModal(profileId) {
+      const profile = ALL_PROFILES.find((p) => p.id === profileId);
+      if (!profile) return;
+
+      activeProfileId = profile.id;
+
+      const overlay = document.getElementById('profileModalOverlay');
+      const rankBadge = document.getElementById('modalRankBadge');
+      const specBadge = document.getElementById('modalSpecialtyBadge');
+      const content = document.getElementById('profileModalContent');
+
+      if (rankBadge) rankBadge.textContent = `#${profile.code}`;
+      if (specBadge) specBadge.textContent = profile.specialty;
+
+      const campaignChips = (profile.notableCampaigns || [])
+        .map(
+          (c) =>
+            `<span class="px-3 py-1.5 rounded-xl bg-runway-tint border border-runway-line text-xs sm:text-sm font-medium text-runway-ink">${escapeHtml(c)}</span>`
+        )
+        .join('');
+
+      if (content) {
+        content.innerHTML = `
+          <!-- (1) Portrait & Header Summary -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 border-b border-runway-line">
+            <div class="md:col-span-4 rounded-2xl overflow-hidden border border-runway-line bg-runway-tint aspect-[6/7] max-w-[260px] mx-auto w-full">
+              ${renderModelPortraitSvg(profile, 'w-full h-full')}
+            </div>
+
+            <div class="md:col-span-8 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-runway-terracottaSoft text-runway-terracotta">${escapeHtml(profile.specialty)}</span>
+                <span class="px-2.5 py-1 rounded-full bg-runway-tint text-runway-ink border border-runway-line">Hub: ${escapeHtml(profile.city)}</span>
+              </div>
+
+              <h2 id="modalProfileName" class="font-editorial text-3xl sm:text-5xl font-normal text-runway-ink leading-tight">
+                ${escapeHtml(profile.name)}
+              </h2>
+
+              <p class="font-prose text-base sm:text-lg text-runway-muted">
+                <strong class="text-runway-ink font-medium">Signature Look:</strong> ${escapeHtml(profile.signatureLook)}
+              </p>
+            </div>
+          </div>
+
+          <!-- (2) Notable Campaigns & Runway Work -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-runway-terracotta">02 • Notable Campaigns &amp; Runway Work</h3>
+            <div class="flex flex-wrap gap-2">
+              ${campaignChips}
+            </div>
+          </div>
+
+          <!-- (3) Career & Journey -->
+          <div class="rounded-2xl bg-runway-bg border border-runway-line p-5 space-y-2">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-runway-ink">03 • Career &amp; Journey</h3>
+            <p class="font-prose text-base sm:text-lg text-runway-ink/95">
+              ${escapeHtml(profile.careerArc)}
+            </p>
+          </div>
+
+          <!-- (4) Philosophy & Creative Ethos -->
+          <div class="rounded-2xl bg-runway-tint border border-runway-line p-5 space-y-2">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-runway-emerald">04 • Philosophy &amp; Creative Ethos</h3>
+            <p class="font-prose italic text-base sm:text-lg text-runway-ink/95">
+              “${escapeHtml(profile.philosophy)}”
+            </p>
+          </div>
+
+          <!-- (5) Estimated Net Worth & Commercial Profile -->
+          <div class="rounded-2xl bg-runway-saffronSoft/70 border border-runway-saffron/25 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-mono uppercase tracking-widest text-runway-saffron">05 • Estimated Net Worth &amp; Commercial Profile</h3>
+              <span class="px-3 py-1 rounded-lg bg-white border border-runway-line font-mono text-xs font-semibold text-runway-ink">
+                ${escapeHtml(profile.netWorthTier)}
+              </span>
+            </div>
+            <p class="font-prose text-sm sm:text-base text-runway-ink/90">
+              ${escapeHtml(profile.commercialProfile)}
+            </p>
+          </div>
+        `;
+      }
+
+      overlay?.classList.remove('hidden');
+      overlay?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      const overlay = document.getElementById('profileModalOverlay');
+      overlay?.classList.add('hidden');
+      overlay?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      activeProfileId = null;
+    }
+
+    function stepModalProfile(delta) {
+      if (activeProfileId === null) return;
+      const list = getFilteredAndSortedProfiles();
+      const pool = list.length > 0 ? list : ALL_PROFILES;
+      const idx = pool.findIndex((p) => p.id === activeProfileId);
+      if (idx === -1) {
+        openProfileModal(pool[0].id);
+        return;
+      }
+      const nextIdx = (idx + delta + pool.length) % pool.length;
+      openProfileModal(pool[nextIdx].id);
+    }
+
+    function openCodePreviewModal() {
+      const overlay = document.getElementById('codePreviewOverlay');
+      const codeBlock = document.getElementById('sourceCodeBlock');
+      const countEl = document.getElementById('sourceCharCount');
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      if (codeBlock) codeBlock.textContent = fullHtml;
+      if (countEl) countEl.textContent = `${fullHtml.length.toLocaleString()} chars`;
+
+      overlay?.classList.remove('hidden');
+      overlay?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCodePreviewModal() {
+      const overlay = document.getElementById('codePreviewOverlay');
+      overlay?.classList.add('hidden');
+      overlay?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function copySourceToClipboard() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const ta = document.createElement('textarea');
+      ta.value = fullHtml;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied single-file HTML source');
+      } catch (err) {
+        showToast('Copy unavailable in this browser context');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const top = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    function resetAll() {
+      searchQuery = '';
+      selectedSpecialty = 'all';
+      selectedCity = 'all';
+      sortBy = 'index-asc';
+      density = 'editorial';
+      pageSize = 24;
+      currentPage = 1;
+
+      const searchInput = document.getElementById('archiveSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const citySel = document.getElementById('cityFilterSelect');
+      const sortSel = document.getElementById('sortSelect');
+      const sizeSel = document.getElementById('pageSizeSelect');
+      const jumpSel = document.getElementById('quickJumpSelect');
+
+      if (searchInput) searchInput.value = '';
+      clearBtn?.classList.add('hidden');
+      if (citySel) citySel.value = 'all';
+      if (sortSel) sortSel.value = 'index-asc';
+      if (sizeSel) sizeSel.value = '24';
+      if (jumpSel) jumpSel.value = '';
+
+      document.querySelectorAll('.specialty-btn').forEach((btn) => {
+        const spec = btn.getAttribute('data-specialty');
+        btn.className =
+          spec === 'all'
+            ? 'specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-terracotta text-white cursor-pointer'
+            : 'specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer';
+      });
+
+      document.querySelectorAll('.density-btn').forEach((btn) => {
+        const d = btn.getAttribute('data-density');
+        btn.className =
+          d === 'editorial'
+            ? 'density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white text-runway-ink shadow-xs cursor-pointer'
+            : 'density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono text-runway-muted hover:text-runway-ink cursor-pointer';
+      });
+
+      renderGridAndPagination();
+      showToast('Reset to all 500 profiles');
+    }
+
+    function bindEvents() {
+      const searchInput = document.getElementById('archiveSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        currentPage = 1;
+        if (searchQuery.trim()) clearSearchBtn?.classList.remove('hidden');
+        else clearSearchBtn?.classList.add('hidden');
+        renderGridAndPagination();
+      });
+
+      clearSearchBtn?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        currentPage = 1;
+        clearSearchBtn.classList.add('hidden');
+        renderGridAndPagination();
+      });
+
+      document.getElementById('cityFilterSelect')?.addEventListener('change', (e) => {
+        selectedCity = e.target.value || 'all';
+        currentPage = 1;
+        renderGridAndPagination();
+      });
+
+      document.getElementById('sortSelect')?.addEventListener('change', (e) => {
+        sortBy = e.target.value || 'index-asc';
+        currentPage = 1;
+        renderGridAndPagination();
+      });
+
+      document.querySelectorAll('.specialty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSpecialty = btn.getAttribute('data-specialty') || 'all';
+          currentPage = 1;
+          document.querySelectorAll('.specialty-btn').forEach((b) => {
+            const active = b.getAttribute('data-specialty') === selectedSpecialty;
+            b.className = active
+              ? 'specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-terracotta text-white cursor-pointer'
+              : 'specialty-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-runway-tint text-runway-muted hover:text-runway-ink cursor-pointer';
+          });
+          renderGridAndPagination();
+        });
+      });
+
+      document.querySelectorAll('.density-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          density = btn.getAttribute('data-density') || 'editorial';
+          document.querySelectorAll('.density-btn').forEach((b) => {
+            const active = b.getAttribute('data-density') === density;
+            b.className = active
+              ? 'density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white text-runway-ink shadow-xs cursor-pointer'
+              : 'density-btn px-2.5 py-1.5 rounded-lg text-xs font-mono text-runway-muted hover:text-runway-ink cursor-pointer';
+          });
+          renderGridAndPagination();
+        });
+      });
+
+      document.getElementById('pageSizeSelect')?.addEventListener('change', (e) => {
+        pageSize = Number(e.target.value) || 24;
+        currentPage = 1;
+        renderGridAndPagination();
+      });
+
+      document.querySelectorAll('.batch-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const startId = Number(btn.getAttribute('data-jump-start')) || 1;
+          // If sorted by index-asc and unfiltered, jump directly to the page containing startId
+          if (sortBy === 'index-asc' && selectedSpecialty === 'all' && selectedCity === 'all' && !searchQuery.trim()) {
+            currentPage = Math.max(1, Math.floor((startId - 1) / pageSize) + 1);
+            renderGridAndPagination();
+            document.getElementById('modelsCardsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast(`Jumped to batch #${String(startId).padStart(3, '0')}`);
+          } else {
+            openProfileModal(startId);
+          }
+        });
+      });
+
+      document.getElementById('pageJumpGoBtn')?.addEventListener('click', () => {
+        const input = document.getElementById('pageJumpInput');
+        const list = getFilteredAndSortedProfiles();
+        const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        const desired = Number(input?.value || 1);
+        if (desired >= 1 && desired <= totalPages) {
+          currentPage = desired;
+          renderGridAndPagination();
+          document.getElementById('modelsCardsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      document.getElementById('quickJumpSelect')?.addEventListener('change', (e) => {
+        const id = Number(e.target.value);
+        if (id >= 1 && id <= 500) {
+          openProfileModal(id);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('resetAllFiltersBtn')?.addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
+
+      // Profile Modal
+      document.getElementById('closeProfileModalBtn')?.addEventListener('click', closeProfileModal);
+      document.getElementById('profileModalOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'profileModalOverlay') closeProfileModal();
+      });
+      document.getElementById('prevProfileBtn')?.addEventListener('click', () => stepModalProfile(-1));
+      document.getElementById('nextProfileBtn')?.addEventListener('click', () => stepModalProfile(1));
+
+      // Code Preview Modal
+      document.getElementById('openCodePreviewBtn')?.addEventListener('click', openCodePreviewModal);
+      document.getElementById('closeCodePreviewBtn')?.addEventListener('click', closeCodePreviewModal);
+      document.getElementById('codePreviewOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'codePreviewOverlay') closeCodePreviewModal();
+      });
+      document.getElementById('copySourceCodeBtn')?.addEventListener('click', copySourceToClipboard);
+
+      window.addEventListener('keydown', (e) => {
+        if (activeProfileId !== null) {
+          if (e.key === 'Escape') closeProfileModal();
+          if (e.key === 'ArrowLeft') stepModalProfile(-1);
+          if (e.key === 'ArrowRight') stepModalProfile(1);
+        } else if (document.getElementById('codePreviewOverlay')?.classList.contains('hidden') === false) {
+          if (e.key === 'Escape') closeCodePreviewModal();
+        }
+      });
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        bindEvents();
+        populateQuickJumpSelect();
+        renderGridAndPagination();
+        updateScrollProgress();
+      } catch (err) {
+        console.error('PUNJAB 500 initialization error:', err);
+        showToast('Archive loaded');
+      }
+    });
+  </script>
+</body>
+</html>
